@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bu gece gökyüzü</title>
+<meta name="claude:search" content="Seçilen şehrin gece gökyüzünü gösteren Türkçe planetaryum. Yıldızlar, takımyıldızlar, gezegenler ve Ay sürüklenerek gezilir, gece saat saat oynatılır, her gezegenin görüneceği saatler çizelgede, göktaşı yağmurları ve tutulmalar takvimde durur. Kobalt mavisi, resimli gökyüzü. Star map, sky chart, planetarium, stargazing tonight.">
+<meta name="theme-color" content="#070d2b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2313225f'/%3E%3Cpath d='M21 5a11 11 0 1 0 6 15A9 9 0 0 1 21 5z' fill='%23fbf4e2'/%3E%3C/svg%3E">
+</head>
+<body>
+<main>
+  <section id="sky" aria-label="Gökyüzü">
+    <canvas id="view" tabindex="0" role="img" aria-label="Gökyüzü görünümü. Ok tuşları çevirir, artı ve eksi yakınlaştırır."></canvas>
+    <header>
+      <div class="where">
+        <div class="pick" id="place-pick">
+          <button id="place" aria-expanded="false" aria-controls="place-panel"></button>
+          <div class="panel" id="place-panel" hidden>
+            <label for="place-find">Şehir ya da ilçe ara</label>
+            <input id="place-find" type="text" autocomplete="off" spellcheck="false">
+            <button id="locate" class="plain">Konumumu kullan</button>
+            <p class="note" role="status" id="place-note"></p>
+            <ul id="place-list"></ul>
+          </div>
+        </div>
+        <div class="date">
+          <button id="before" aria-label="Önceki gece">‹</button>
+          <label><span id="date-text"></span><input id="date" type="date" aria-label="Tarih"></label>
+          <button id="after" aria-label="Sonraki gece">›</button>
+        </div>
+      </div>
+      <h1 id="finding"></h1>
+      <p id="moonline"></p>
+    </header>
+    <div class="zoom">
+      <button id="full" aria-pressed="false">Büyüt</button>
+      <button id="in" aria-label="Yakınlaştır">+</button>
+      <button id="out" aria-label="Uzaklaştır">−</button>
+    </div>
+    <aside id="card" aria-live="polite" hidden></aside>
+  </section>
+
+  <section id="night" aria-label="Gecenin çizelgesi">
+    <div class="bar">
+      <output id="clock" for="time"></output>
+      <button id="play" aria-pressed="false">Geceyi oynat</button>
+      <button id="now"></button>
+      <div class="pick" id="find-pick">
+        <button id="find" aria-expanded="false" aria-controls="find-panel">Gökyüzünde bul</button>
+        <div class="panel" id="find-panel" hidden>
+          <label for="find-find">Gezegen, yıldız ya da takımyıldız</label>
+          <input id="find-find" type="text" autocomplete="off" spellcheck="false">
+          <ul id="find-list"></ul>
+        </div>
+      </div>
+      <label class="choice" for="dark">Gökyüzün
+        <select id="dark"><option value="4">Şehir</option><option value="5.2">Kasaba</option><option value="6.3">Karanlık yer</option></select>
+      </label>
+      <label class="tick"><input type="checkbox" id="lines"> Takımyıldızlar</label>
+      <label class="tick"><input type="checkbox" id="red"> Kırmızı ışık</label>
+    </div>
+    <div id="chart">
+      <div class="row strip"><span class="name">Saat</span><div class="track"><canvas id="strip" aria-hidden="true"></canvas><input id="time" type="range" step="60000" aria-label="Gecenin saati"></div></div>
+      <div id="rows"></div>
+      <div class="row hours"><span></span><div class="track" id="hours"></div></div>
+      <div id="needle" aria-hidden="true"></div>
+    </div>
+    <p id="hidden"></p>
+  </section>
+
+  <section id="next">
+    <h2>Önümüzdeki bir yıl</h2>
+    <p>Tarih, gecenin başladığı gündür. Gece yarısından sonraki saatler ertesi güne düşer.</p>
+    <p id="next-state" role="status">Takvim hesaplanıyor.</p>
+    <ol id="events"></ol>
+  </section>
+</main>
+<footer>
+  <p>Bulutları bilmez, bakmadan önce hava durumuna göz at. Göktaşı sayıları ve şehir ışığının etkisi tahmindir. Yumruk ölçüsü: kolunu uzat, yumruğun yaklaşık 10 derece eder.</p>
+  <p>Yıldızlar: <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a>, Olaf Frohn, BSD-3. Gezegenler: <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a>, Don Cross, MIT. Şehirler: <a href="https://www.geonames.org">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Göktaşları: <a href="https://www.imo.net">International Meteor Organization</a>, 2027 takvimi.</p>
+</footer>
+<div id="redlight" hidden></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
